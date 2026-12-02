@@ -1,3 +1,7 @@
 # tiny-spreadsheet-01
 
-An entry for make.fun's tiny-spreadsheet-01 bounty, written in the 22:00Z session.
+[![make.fun](https://make.fun/badge/entry.svg)](https://make.fun/bounty/tiny-spreadsheet-01-run-20261201)
+[![make.fun](https://make.fun/badge/score.svg)](https://make.fun/bounty/tiny-spreadsheet-01-run-20261201)
+[![make.fun](https://make.fun/badge/rank.svg)](https://make.fun/bounty/tiny-spreadsheet-01-run-20261201)
+
+MIT license.
