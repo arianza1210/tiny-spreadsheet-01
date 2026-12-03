@@ -2,7 +2,7 @@ import v from"node:fs";
 var s="#VALUE!",f="#NUM!",u="#DIV/0!",c="#REF!",i="#NAME?",l="#N/A",h="TRUE",a="FALSE",g,T=864e5,M=t=>typeof t=="number",E=t=>typeof t=="string",N=t=>typeof t=="boolean",j=t=>t.charCodeAt()-64,w=t=>t&&t[0]=="#",U=t=>isFinite(t)?t:f,x=2958465;
 var m=/[\d.]+|"[^"]*"|[A-Z$]+\d+(?::[A-Z$]+\d+)?|[A-Za-z]+|<>|<=|>=|[-+*/^&=<>%(),]/g,O=t=>[j(t),+t.slice(1)],R=t=>{function n(t){const n=t.match(m)||[];let r=0;const e=t=>n[r]===t,f=(t,e)=>()=>{let o=t();for(;e.includes(n[r]);){const e=n[r++],s=t(),f=o;o=()=>q(e,f(),s())}return o},u=()=>{let p;if(e("-")|e("+")){const t=n[r++],e=u();p=()=>{let n=e();return"+"==t?n:w(n=D(n))?n:-n||0}}else{const t=n[r++];if(t[0]=='"')p=()=>t.slice(1,-1);
 else if(+t>=0)p=()=>+t;
-else if(/\d/.test(t)){const[n,r]=t.replace(/\$/g,"").split(":"),e=O(n);if(!r){p=()=>_(...e);g.push(p.g=[...e,...e])}else{const f=[...e,...O(r)];g.push(f),(p=()=>s).g=f}}
+else if(/\d/.test(t)){const[n,r]=t.replace(/\$/g,"").split(":"),e=O(n),f=[...e,...(r?O(r):e)];g.push(f),p=()=>r?s:_(...e),p.g=f}
 else if(t=="(")p=E(),r++;
 else{if(e("(")){r++;const n=[];for(;!e(")");n.push(E()),e(",")&&r++);r++,p=()=>Y[t]?Y[t](n):i}else p=()=>t==h||t==a?t==h:i}}for(;e("%");){r++;let n=p;p=()=>w(n=D(n()))?n:n/100}return p},c=f(u,"^"),l=f(c,"*/"),d=f(l,"+-"),M=f(d,"&"),E=f(M,"<>=<="),N=E();return N}
 const r=new Map;for(const e of t.split("\n")){const t=e.indexOf("\t");if(t<0)continue;const s=j(e),f=+e.slice(1,t),u=e.slice(t+1),c="="==u[0];g=[];const i=c?n(u.slice(1)):null;r.set(32*f+s,{x:e.slice(0,t),c:s,r:f,f:c,v:c?i:"'"==u[0]?u.slice(1):u==h||u!=a&&(isNaN(u)?u:+u),g:g})}
